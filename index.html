@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SosioLearn - Aplikasi Pembelajaran Sosiologi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-correct {
+            animation: pulseCorrect 0.6s ease-in-out;
+        }
+        @keyframes pulseCorrect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); background-color: #10b981; }
+            100% { transform: scale(1); }
+        }
+        .shake-wrong {
+            animation: shakeWrong 0.5s ease-in-out;
+        }
+        @keyframes shakeWrong {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen font-sans">
+    <div class="container mx-auto px-4 py-6 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8 fade-in">
+            <h1 class="text-4xl font-bold text-indigo-800 mb-2">📚 SosioLearn</h1>
+            <p class="text-lg text-gray-600">Aplikasi Pembelajaran Sosiologi Interaktif</p>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6">
+            <button onclick="showSection('materi')" class="nav-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                📖 Materi
+            </button>
+            <button onclick="showSection('mnemonic')" class="nav-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors">
+                🧠 Mnemonik
+            </button>
+            <button onclick="showSection('quiz')" class="nav-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors">
+                🎯 Kuis
+            </button>
+        </div>
+
+        <!-- Materi Section -->
+        <div id="materi" class="section bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4 flex items-center">
+                📖 Materi Pembelajaran
+            </h2>
+            
+            <div class="space-y-6">
+                <div class="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500">
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">1. Gejala Sosial dan Status Simbolik</h3>
+                    <div class="text-gray-700 space-y-2">
+                        <p><strong>Definisi:</strong> Gejala sosial adalah peristiwa atau fenomena yang terjadi dalam masyarakat sebagai hasil interaksi sosial.</p>
+                        <p><strong>Status Simbolik:</strong> Kedudukan seseorang dalam masyarakat yang ditunjukkan melalui simbol-simbol tertentu (barang mewah, gaya hidup, dll).</p>
+                        <p><strong>Tekanan Sosial:</strong> Dorongan dari lingkungan sosial yang mempengaruhi perilaku individu untuk menyesuaikan diri dengan norma atau standar tertentu.</p>
+                        <p><strong>Contoh:</strong> Fenomena "flexing" di media sosial mencerminkan tekanan untuk menunjukkan status sosial yang tinggi.</p>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-4 border-l-4 border-green-500">
+                    <h3 class="text-xl font-semibold text-green-800 mb-3">2. Masalah Sosial dan Solusi Komunitas</h3>
+                    <div class="text-gray-700 space-y-2">
+                        <p><strong>Masalah Sosial:</strong> Kondisi yang tidak diinginkan dalam masyarakat dan memerlukan tindakan kolektif untuk mengatasinya.</p>
+                        <p><strong>Sistem Komunitas:</strong> Jaringan hubungan sosial dalam masyarakat yang dapat memberikan dukungan dan solusi bersama.</p>
+                        <p><strong>Aktor Sosial Lokal:</strong> Individu atau kelompok dalam masyarakat yang berperan aktif dalam mengatasi masalah sosial.</p>
+                        <p><strong>Contoh:</strong> Masalah ibu pekerja dan pengasuhan anak dapat diatasi melalui sistem komunitas pengasuhan berbasis lingkungan.</p>
+                    </div>
+                </div>
+
+                <div class="bg-purple-50 rounded-lg p-4 border-l-4 border-purple-500">
+                    <h3 class="text-xl font-semibold text-purple-800 mb-3">3. Sosialisasi dan Internalisasi Nilai</h3>
+                    <div class="text-gray-700 space-y-2">
+                        <p><strong>Sosialisasi:</strong> Proses pembelajaran individu untuk mengenal dan menyesuaikan diri dengan nilai, norma, dan peran dalam masyarakat.</p>
+                        <p><strong>Internalisasi:</strong> Proses penyerapan nilai-nilai sosial ke dalam diri individu sehingga menjadi bagian dari kepribadiannya.</p>
+                        <p><strong>Agen Sosialisasi:</strong> Pihak-pihak yang berperan dalam proses sosialisasi (keluarga, sekolah, teman sebaya, media).</p>
+                        <p><strong>Contoh:</strong> Anak yang kurang berinteraksi sosial akan kesulitan dalam internalisasi nilai dan norma sosial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mnemonik Section -->
+        <div id="mnemonic" class="section bg-white rounded-xl shadow-lg p-6 mb-6 hidden">
+            <h2 class="text-2xl font-bold text-purple-800 mb-4 flex items-center">
+                🧠 Teknik Mnemonik
+            </h2>
+            
+            <div class="space-y-6">
+                <div class="bg-purple-50 rounded-lg p-4">
+                    <h3 class="text-xl font-semibold text-purple-800 mb-3">GSTS - Gejala Sosial & Tekanan Sosial</h3>
+                    <div class="text-gray-700">
+                        <p class="font-semibold mb-2">Gunakan akronim "GSTS":</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>G</strong>ejala sosial = fenomena dalam masyarakat</li>
+                            <li><strong>S</strong>tatus simbolik = kedudukan melalui simbol</li>
+                            <li><strong>T</strong>ekanan sosial = dorongan untuk menyesuaikan diri</li>
+                            <li><strong>S</strong>tandar dominan = norma yang berlaku umum</li>
+                        </ul>
+                        <p class="mt-2 text-sm italic">"Gajah Suka Terbang Sambil" - untuk mengingat urutan konsep</p>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-4">
+                    <h3 class="text-xl font-semibold text-green-800 mb-3">MASK - Masalah Sosial & Komunitas</h3>
+                    <div class="text-gray-700">
+                        <p class="font-semibold mb-2">Gunakan akronim "MASK":</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>M</strong>asalah sosial = kondisi tidak diinginkan</li>
+                            <li><strong>A</strong>ktor sosial lokal = pelaku dalam masyarakat</li>
+                            <li><strong>S</strong>istem komunitas = jaringan dukungan sosial</li>
+                            <li><strong>K</strong>olaborasi = kerja sama mengatasi masalah</li>
+                        </ul>
+                        <p class="mt-2 text-sm italic">"Makan Apel Sambil Ketawa" - untuk mengingat solusi berbasis komunitas</p>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">SINI - Sosialisasi & Internalisasi</h3>
+                    <div class="text-gray-700">
+                        <p class="font-semibold mb-2">Gunakan akronim "SINI":</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>S</strong>osialisasi = proses pembelajaran sosial</li>
+                            <li><strong>I</strong>nternalisasi = penyerapan nilai ke dalam diri</li>
+                            <li><strong>N</strong>orma sosial = aturan dalam masyarakat</li>
+                            <li><strong>I</strong>nteraksi = hubungan antar individu</li>
+                        </ul>
+                        <p class="mt-2 text-sm italic">"Saya Ingin Nonton Iklan" - untuk mengingat proses pembentukan kepribadian sosial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz" class="section bg-white rounded-xl shadow-lg p-6 mb-6 hidden">
+            <h2 class="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                🎯 Kuis Sosiologi
+            </h2>
+            
+            <div id="question-container">
+                <!-- Questions will be loaded here -->
+            </div>
+            
+            <div class="flex justify-between mt-6">
+                <button onclick="previousQuestion()" id="prevBtn" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors disabled:opacity-50" disabled>
+                    ← Sebelumnya
+                </button>
+                <button onclick="nextQuestion()" id="nextBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors">
+                    Selanjutnya →
+                </button>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        // Data soal
+        const questions = [
+            {
+                id: 1,
+                question: "Dalam beberapa tahun terakhir, media sosial dipenuhi oleh unggahan anak muda yang menampilkan barang-barang bermerek, liburan mewah, dan gaya hidup glamor. Beberapa dari mereka berasal dari keluarga kaya, namun banyak juga yang ternyata berutang, meminjam, atau menipu citra diri demi tampil \"sukses\" di mata publik. Di sisi lain, banyak pengikut mereka merasa rendah diri, bahkan terbebani untuk meniru gaya hidup tersebut. Manakah analisis sosiologis yang PALING TEPAT untuk memahami fenomena tersebut sebagai gejala sosial?",
+                options: [
+                    "Flexing merupakan bentuk penyimpangan gaya hidup yang muncul akibat ketidakmampuan individu membedakan antara kebutuhan dan keinginan.",
+                    "Fenomena ini mencerminkan tekanan sosial terhadap individu untuk mengikuti standar status simbolik yang dominan di masyarakat.",
+                    "Perilaku flexing hanya menunjukkan tren sesaat yang tidak berdampak signifikan terhadap struktur masyarakat.",
+                    "Unggahan semacam itu adalah bagian dari ekspresi kebebasan individu dalam membentuk identitas digital sesuai keinginannya.",
+                    "Flexing menunjukkan keberhasilan masyarakat dalam meningkatkan taraf konsumsi sebagai bentuk kemajuan ekonomi."
+                ],
+                correct: 1,
+                explanation: "Jawaban B benar karena fenomena flexing menunjukkan adanya tekanan sosial untuk menampilkan status simbolik tertentu. Ini adalah analisis sosiologis yang tepat karena melihat fenomena sebagai hasil dari struktur sosial dan tekanan untuk conformity terhadap standar yang dominan di masyarakat."
+            },
+            {
+                id: 2,
+                question: "Di banyak kawasan industri, perempuan dari keluarga kelas pekerja sering menjadi tulang punggung ekonomi keluarga. Mereka bekerja dalam sistem shift, sementara peran pengasuhan tetap ditanggung sepenuhnya oleh mereka. Kurangnya dukungan sosial dan fasilitas pengasuhan menyebabkan banyak anak mengalami ketertelantaran emosional dan sosial, yang memicu perilaku menyimpang seperti tawuran dan penyalahgunaan narkoba. Dalam konteks ini, solusi sosial yang PALING TEPAT untuk mengatasi masalah tersebut adalah...",
+                options: [
+                    "Menyediakan insentif finansial bagi ibu pekerja agar mereka dapat meninggalkan pekerjaan dan fokus pada keluarga.",
+                    "Menerapkan jam kerja fleksibel untuk perempuan dengan anak di bawah usia sekolah.",
+                    "Meningkatkan patroli keamanan dan sanksi bagi remaja di kawasan rawan penyimpangan.",
+                    "Mengembangkan sistem komunitas pengasuhan berbasis lingkungan yang melibatkan aktor sosial di tingkat lokal.",
+                    "Mengembalikan peran pengasuhan sepenuhnya pada ibu sebagai bentuk nilai keluarga tradisional."
+                ],
+                correct: 3,
+                explanation: "Jawaban D benar karena mengembangkan sistem komunitas pengasuhan berbasis lingkungan merupakan solusi yang paling komprehensif. Solusi ini melibatkan seluruh komunitas dan aktor sosial lokal, tidak hanya mengandalkan individu atau keluarga, sehingga dapat mengatasi akar masalah secara struktural."
+            },
+            {
+                id: 3,
+                question: "Sebuah studi mengamati anak-anak usia sekolah dasar yang dibesarkan dalam situasi keterbatasan interaksi sosial, seperti di lingkungan keluarga yang sangat tertutup, minim interaksi tetangga, dan tidak bersekolah selama pandemi. Hasilnya menunjukkan bahwa banyak dari mereka kesulitan bekerja sama, memahami emosi orang lain, atau menyesuaikan diri dengan norma sosial di luar rumah. Fenomena tersebut menunjukkan bahwa kegagalan sosialisasi dapat terjadi karena...",
+                options: [
+                    "Keluarga gagal menjalankan fungsi kontrol sosial yang seharusnya dilakukan sejak dini.",
+                    "Internalisasi nilai sosial tidak terbentuk optimal akibat terbatasnya proses interaksi sosial.",
+                    "Perubahan pola pendidikan formal telah melemahkan pengaruh institusi sekolah sebagai agen sosialisasi.",
+                    "Pola relasi sosial dalam keluarga terlalu represif sehingga anak kehilangan kebebasan dalam pergaulan.",
+                    "Minimnya pengawasan negara dalam pengaturan sosial anak menyebabkan perilaku menyimpang."
+                ],
+                correct: 1,
+                explanation: "Jawaban B benar karena internalisasi nilai sosial memerlukan proses interaksi sosial yang intensif. Ketika interaksi sosial terbatas, anak tidak dapat menyerap dan menginternalisasi nilai-nilai sosial dengan optimal, sehingga mengalami kesulitan dalam bersosialisasi."
+            }
+        ];
+
+        // State management
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let score = 0;
+
+        // Initialize app
+        function init() {
+            showSection('materi');
+            loadQuestion();
+        }
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            document.getElementById(sectionName).classList.add('fade-in');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-white');
+            });
+            event.target.classList.add('ring-2', 'ring-white');
+        }
+
+        // Quiz functions
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            const container = document.getElementById('question-container');
+            
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="mb-4">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+                            Soal ${currentQuestion + 1} dari ${questions.length}
+                        </span>
+                    </div>
+                    
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 leading-relaxed">
+                        ${question.question}
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        ${question.options.map((option, index) => `
+                            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-300 transition-colors option-label" data-index="${index}">
+                                <input type="radio" name="answer" value="${index}" class="mt-1 mr-3 text-blue-600" onchange="selectAnswer(${index})">
+                                <span class="text-gray-700 leading-relaxed">
+                                    <strong>${String.fromCharCode(65 + index)}.</strong> ${option}
+                                </span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    
+                    <div id="explanation" class="mt-4 hidden">
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                            <h4 class="font-semibold text-blue-800 mb-2">💡 Penjelasan:</h4>
+                            <p class="text-gray-700">${question.explanation}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Restore previous answer if exists
+            if (userAnswers[currentQuestion] !== undefined) {
+                const radio = container.querySelector(`input[value="${userAnswers[currentQuestion]}"]`);
+                if (radio) {
+                    radio.checked = true;
+                    showExplanation();
+                }
+            }
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === questions.length - 1 ? 'Selesai' : 'Selanjutnya →';
+        }
+
+        function selectAnswer(answerIndex) {
+            userAnswers[currentQuestion] = answerIndex;
+            showExplanation();
+            
+            // Visual feedback
+            const labels = document.querySelectorAll('.option-label');
+            labels.forEach((label, index) => {
+                label.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+                
+                if (index === questions[currentQuestion].correct) {
+                    label.classList.add('border-green-500', 'bg-green-50', 'pulse-correct');
+                } else if (index === answerIndex && index !== questions[currentQuestion].correct) {
+                    label.classList.add('border-red-500', 'bg-red-50', 'shake-wrong');
+                }
+            });
+        }
+
+        function showExplanation() {
+            document.getElementById('explanation').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                // Quiz completed
+                alert(`Kuis selesai! Skor Anda: ${calculateScore()}/${questions.length}`);
+                resetQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+
+
+        function calculateScore() {
+            score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correct) {
+                    score++;
+                }
+            });
+            return score;
+        }
+
+
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            userAnswers = [];
+            score = 0;
+            loadQuestion();
+        }
+
+        // Initialize app when page loads
+        window.onload = init;
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986bc19974f88938',t:'MTc1OTE1MTc5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
